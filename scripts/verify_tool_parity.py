@@ -29,6 +29,10 @@ CI_NAME_TO_TOOL = {
     "Markdown Lint": "markdownlint",
     "Actionlint": "actionlint",
     "Docker Lint": "hadolint",
+    # reuse runs in a dedicated CI job (not the lint matrix); its pip-install
+    # step name is mapped here so the pin is still compared against the
+    # fsfe/reuse-tool pre-commit hook rev.
+    "Install reuse": "reuse",
 }
 
 # Map a pre-commit hook id to a canonical tool key.
@@ -39,6 +43,7 @@ HOOK_TO_TOOL = {
     "yamllint": "yamllint",
     "codespell": "codespell",
     "markdownlint": "markdownlint",
+    "reuse": "reuse",
 }
 
 
@@ -53,6 +58,17 @@ def load_ci_versions(workflow):
         tool = CI_NAME_TO_TOOL.get(entry.get("name", ""))
         if tool and entry.get("version"):
             versions[tool] = str(entry["version"])
+    # The reuse tool runs in a dedicated job outside the lint matrix; parse
+    # its pip pin (e.g. `pip install "reuse==6.3.0"`) so parity is still
+    # enforced despite the job not being part of the matrix include list.
+    for step in jobs.get("reuse", {}).get("steps", []):
+        tool = CI_NAME_TO_TOOL.get(str(step.get("name", "")))
+        if not tool:
+            continue
+        run_script = str(step.get("run", ""))
+        for token in run_script.replace('"', "").split():
+            if token.startswith(f"{tool}=="):
+                versions[tool] = token.split("==")[1]
     return versions
 
 
