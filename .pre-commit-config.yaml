@@ -81,3 +81,8 @@ repos:
         language: system
         files: ^repos.yaml$
         pass_filenames: false
+      - id: tool-version-parity
+        name: Verify CI/pre-commit tool version parity
+        entry: python3 scripts/verify_tool_parity.py
+        language: system
+        pass_filenames: false
