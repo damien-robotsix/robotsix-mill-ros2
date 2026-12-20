@@ -33,7 +33,7 @@ jobs:
           - name: ShellCheck
             recipe: lint-shell
             shellcheck: true
-            version: "0.11.0"
+            version: "0.12.0"
           - name: VCS Validate
             recipe: validate-manifest
             pip: vcs2l
@@ -45,7 +45,7 @@ jobs:
           - name: Markdown Lint
             recipe: lint-markdown
             npm: markdownlint-cli
-            version: "0.50.0"
+            version: "0.50.1"
           - name: Actionlint
             recipe: lint-actions
             actionlint: true

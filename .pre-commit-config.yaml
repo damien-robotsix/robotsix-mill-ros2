@@ -17,7 +17,13 @@ repos:
     rev: v0.15.1
     hooks:
       - id: lychee
-        language: docker
+        # Use the prebuilt lycheeverse/lychee image instead of `language: docker`
+        # (build from the lychee repo's Dockerfile). Building lychee from source
+        # via cargo on a cold pre-commit run takes ~10+ minutes and repeatedly
+        # killed the CI Pre-commit job; the published image avoids the build
+        # entirely. Tag matches the pinned rev v0.15.1.
+        language: docker_image
+        entry: lycheeverse/lychee:0.15.1
         types: [file]
         # .lycheeignore holds URL *patterns*, not links. Scanning it makes
         # lychee harvest its own exclusion regexes as if they were links: a
