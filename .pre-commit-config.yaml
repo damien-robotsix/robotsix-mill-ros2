@@ -31,7 +31,7 @@ repos:
         exclude: ^\.lycheeignore$
         args: [--no-progress]
   - repo: https://github.com/shenxianpeng/hadolint-pre-commit
-    rev: v2.15.1.3
+    rev: v2.16.1.0
     hooks:
       - id: hadolint
         args: [--failure-threshold, error]
